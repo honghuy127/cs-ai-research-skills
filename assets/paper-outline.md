@@ -13,11 +13,11 @@ This outline is an internal planning artifact. Draft the manuscript from it, but
 
 ## Central story
 
-- Problem:
-- Gap relative to nearest work:
-- Contribution:
-- Evidence:
-- Boundary and limitation:
+- What can the intended reader reasonably expect, and on what grounds?
+- Which concrete case, unresolved question, or observation makes that expectation worth examining?
+- What does the nearest alternative miss? Why might the proposed idea address it?
+- Which comparison, proof step, or example changes the answer? What rival interpretation survives?
+- Which exception or tradeoff belongs beside the finding? What can the reader now conclude?
 
 ## Claim map
 
@@ -35,7 +35,7 @@ Problem, gap, approach, only verified headline results, contribution, and bounda
 
 ### Introduction
 
-Motivation, precise problem, nearest-work gap, contribution list, and result preview.
+Choose an opening that makes the central question concrete. Show the gap relative to prior work and preview the supported answer.
 
 ### Related work
 
@@ -63,6 +63,8 @@ Answer the research question at the supported scope; do not introduce new claims
 
 ## Consistency audit
 
+- With method names hidden, the reason for the central design choice is clear.
+- An independent reading of the main display or proof supports the answer given in the opening, including consequential exceptions.
 - Abstract, introduction, results, discussion, and conclusion make the same scoped claims.
 - Tables and figures derive from traceable artifacts.
 - Every citation and number is verified.

@@ -54,6 +54,32 @@ The claim map is an internal planning artifact. It steers drafting and auditing 
 
 Draft the abstract and conclusion from the same claim map. Prevent either section from strengthening a claim beyond the evidence presented in the body.
 
+### Find the question that organizes the paper
+
+Before outlining sections, explain the result to a colleague who knows the field but has never seen the code. What could they reasonably believe before reading? Which observation, example, or argument would change their mind? What would they still be right to doubt? Check the starting belief against the literature or label it as a possible interpretation. Never invent an author’s motivation, a failed attempt, or a moment of discovery.
+
+If the draft reads like an inventory, try two openings from the same evidence. One might follow a concrete case until the usual solution breaks. Another might start with a finding that admits two explanations. Choose the one that makes the central comparison easiest to anticipate. A direct definition or theorem can do the same work when its assumptions expose the problem. Keep the alternatives in working notes unless the user asks for them.
+
+Cover the method name and headline score. Can a reader explain why the proposed idea could work and what observation could weaken that explanation? If the evidence supports only a pattern, make the pattern the finding. A credible mechanism can remain an open question.
+
+### Choose a writing case when needed
+
+Skip cases for routine edits or when the argument already works. If a writing decision remains unclear, pick the row that describes what the reader cannot yet understand. Choose by the job of this passage. For example, a caption showing an ablation needs a visible contrast, while the method section may need the reason for the same design choice. Open one matching file, then return to the draft. Consult another only for a distinct unresolved question or a requested comparison. If nothing fits, work directly from the manuscript.
+
+| Reader's difficulty | Worked example |
+|---|---|
+| What problem motivates the next design step? | [Motivate a design choice](writing-cases/design-choice.md) |
+| Why does one observed behavior follow another? | [Follow a changing situation](writing-cases/behavior-sequence.md) |
+| Which experiment separates two explanations? | [Make a control informative](writing-cases/rival-explanations.md) |
+| How do we know what users wanted? | [Separate logs from intent](writing-cases/user-intent.md) |
+| Which visible changes should an ablation caption or figure discussion point out? | [Locate a diagnostic detail](writing-cases/visual-detail.md) |
+| Could the data source explain the score? | [Reconsider a pooled result](writing-cases/data-source.md) |
+| What makes this input hard to label? | [Let the reader try](writing-cases/label-decision.md) |
+| Why do two measures of quality disagree? | [Separate perceptual judgments](writing-cases/quality-dimensions.md) |
+| Which result matters to this audience? | [Reframe a tradeoff](writing-cases/result-emphasis.md) |
+
+The drafts in these files are editorial illustrations. Source links are for optional verification. Borrow the reasoning, write fresh prose from the project's evidence and check that the revision resolves the reader's difficulty without strengthening the claim. Keep example facts, citations, and case labels out of the manuscript unless independently relevant and verified.
+
 ## 3. Calibrate the paper to the contribution
 
 Match the narrative and burden of proof to the primary contribution:
@@ -97,7 +123,7 @@ State the object of study and primary contribution without promotional superlati
 
 ### Introduction
 
-Move from the important problem to the precise gap, research question, approach, contributions, and evidence. Present contributions as claims with scope, not as a list of activities.
+Give the reader a specific reason to care about the question. Establish the gap, idea, and supporting evidence in the order that best explains the contribution. If an example opens the paper, return to the same case where it helps the reader predict a design choice or interpret a result. Cut scene-setting that could introduce an unrelated paper without changing the argument.
 
 ### Background and related work
 
@@ -107,9 +133,15 @@ Define only concepts needed to understand the contribution. Organize prior work 
 
 Describe the design at the resolution needed to evaluate validity and reproduce the work. Identify data, sampling, splits, preprocessing, models, prompts, baselines, metrics, hardware, software, randomization, stopping rules, and analysis choices as applicable.
 
+For each consequential choice, explain what a simpler alternative would miss. Walk one input through the step where the two approaches diverge. For a proxy or loss, say exactly what it measures or rewards. Try to construct a case that satisfies it while missing the intended property. Explain what rules out that case, or narrow the claim. A name such as “consistency loss” supplies no such evidence.
+
 ### Results
 
 Order results by research question or claim rather than by the sequence in which experiments happened. Pair every result with its setting and uncertainty in the text, and keep its evidence locator in the claim map or a source comment, never in the prose; the paper itself points to tables, figures, and appendices. Keep interpretation distinguishable from observation.
+
+Read the primary display with its caption and draft conclusion hidden. Describe the comparison, then find the strongest exception, crossover, or cost. Check that the axes, denominators, conditions, and uncertainty permit the intended reading. If a panel conflicts with the prose, trace both back to the source before choosing a conclusion. Carry consequential exceptions through the caption, abstract, and conclusion.
+
+When the same table supports several stories, lead with the quantity that answers the reader's question and keep its cost beside it. Distinguish measured outcomes from proxies and point estimates from equivalence.
 
 ### Discussion
 
@@ -128,7 +160,8 @@ Answer the research question at the supported level. Do not introduce new eviden
 The rules above control what may be claimed; this section controls how the manuscript reads. A draft can satisfy every traceability rule and still read like an internal progress report. Reviewers at strong venues expect a paper that argues, not a ledger that lists.
 
 - Calibrate against the venue before drafting. Read several recent accepted papers from the target venue or its nearest neighbor, match their section conventions, framing moves, notation density, and per-section length, and record which papers served as calibration.
-- Write continuous argumentative prose. Open paragraphs with a claim-bearing topic sentence, connect each paragraph to the next, and reserve bullet lists for content the venue genuinely expects enumerated, such as a contribution list. Stacked lists and strings of one-sentence paragraphs signal transcription, not writing.
+- Give each paragraph a job. An example can expose an ambiguity, a definition can resolve it, and a comparison can test the proposed resolution. Vary the order with the argument. Use lists where the reader needs to scan parallel items.
+- Read across paragraph boundaries. What remains unresolved at the end of one paragraph that makes the next necessary? Try removing the transition word. If the connection disappears, supply the missing inference, move the paragraph, or cut it. Preserve a distinctive author phrase when it captures a real distinction.
 - Convert planning structures into prose; never transcribe them. The claim map, the per-section requirement lists in this playbook, and template headings are scaffolding. A methods section that reads "Data: X. Splits: Y. Metrics: Z." has copied a checklist; describe what was done and why in connected sentences that happen to satisfy the checklist.
 - Keep internal bookkeeping vocabulary out of the deliverable. Claim IDs, lifecycle states, gate names and verdicts, evidence and run IDs, dossier paths, and phrases such as "evidence-bearing" or "claim-eligible" never appear in manuscript text. The paper cites tables, figures, sections, and references; the locators live in the claim map, source comments, or the dossier.
 - Motivate before defining. Introduce each concept, notation choice, assumption, or component with the problem it addresses before presenting its details, so the reader always knows why the next paragraph exists.
@@ -198,7 +231,7 @@ Revise in passes:
 5. Audit related-work comparisons and citation locators.
 6. Audit limitations, ethics, privacy, licensing, and disclosures.
 7. Audit terminology, notation, cross-references, and acronym consistency.
-8. Audit prose quality per section 6: venue calibration, paragraph-level flow, checklist-transcription artifacts, hedge placement, and leaked planning vocabulary.
+8. Read the opening, main display, and conclusion together. Check that they pose and answer the same question at the same scope. Audit prose quality per section 6, including flow, venue fit, hedge placement, and leaked planning vocabulary.
 9. Audit current venue compliance, including rendered-layout checks per [paper-formatting.md](paper-formatting.md).
 10. Copyedit only after substantive consistency passes.
 

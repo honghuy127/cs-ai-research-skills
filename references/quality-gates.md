@@ -195,6 +195,7 @@ Require:
 
 - A stable claim map linked to verified sources, proofs, runs, analyses, tables, and figures.
 - Contribution-appropriate framing and scoped novelty language.
+- The reader can recover the central question, the reasoning behind the key choice, and how the decisive evidence changes the answer. The main comparison or proof supports that reading, including exceptions that affect it.
 - Methods matching the executed work and disclosed deviations.
 - Result wording matching evidence strength and generalization scope.
 - Venue-grade prose per paper-writing.md: continuous argument rather than transcribed checklists, and no internal scaffolding vocabulary (claim IDs, truth states, gate verdicts, run IDs, dossier paths, unresolved template headings) in the manuscript text.

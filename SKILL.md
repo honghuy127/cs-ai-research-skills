@@ -73,7 +73,7 @@ Load every additional reference listed for the selected route before acting. Add
 | Implement or reproduce experiments | [experimental-design.md](references/experimental-design.md), [implementation-and-reproducibility.md](references/implementation-and-reproducibility.md) |
 | Analyze results or build tables and figures | [analysis-and-statistics.md](references/analysis-and-statistics.md), plus [figures-and-diagrams.md](references/figures-and-diagrams.md) when producing figure artifacts; also load the applicable design reference |
 | Draft or revise a manuscript | [paper-writing.md](references/paper-writing.md), [literature-and-ideas.md](references/literature-and-ideas.md), [analysis-and-statistics.md](references/analysis-and-statistics.md) when empirical |
-| Revise a drafted manuscript for readability, register, explanation, or internal consistency | [paper-writing.md](references/paper-writing.md), [manuscript-revision.md](references/manuscript-revision.md), plus [paper-formatting.md](references/paper-formatting.md) when the page budget or layout changes |
+| Improve scientific storytelling, surface the central insight, or revise manuscript prose for clarity and consistency | [paper-writing.md](references/paper-writing.md) for the organizing question and decisive comparison, [manuscript-revision.md](references/manuscript-revision.md) for the revision pass, plus [paper-formatting.md](references/paper-formatting.md) when the page budget or layout changes |
 | Create or revise paper figures and diagrams | [figures-and-diagrams.md](references/figures-and-diagrams.md), plus [paper-writing.md](references/paper-writing.md) during a manuscript pass |
 | Format or format-check a manuscript or submission | [paper-formatting.md](references/paper-formatting.md), plus [paper-writing.md](references/paper-writing.md) during a manuscript pass |
 | Analyze or author office documents | [office-documents.md](references/office-documents.md), plus [analysis-and-statistics.md](references/analysis-and-statistics.md) when numbers appear |
@@ -86,6 +86,8 @@ Load every additional reference listed for the selected route before acting. Add
 | Define factual scope for AI safety, model capability or reliability, or controlled adversarial research | Offer the independently installable [Scope AI Model Research skill](skills/scope-ai-model-research/SKILL.md) under the overlap rules; when selected, that companion handles scoping and current authority while this workflow retains the applicable phase gates |
 | Audit research integrity, investigate unexplained omissions, or protect a high-impact claim | [research-integrity.md](references/research-integrity.md) plus the affected phase reference |
 | Coordinate an end-to-end project or parallel agents | All phase references, loaded as each phase is reached, plus [agent-orchestration.md](references/agent-orchestration.md) |
+
+Writing case studies are optional. Skip them at startup. When a passage needs a worked example, use the [case selector](references/paper-writing.md#choose-a-writing-case-when-needed) to open the closest match.
 
 Read [quality-gates.md](references/quality-gates.md) before declaring any phase complete. Consult [methodology-sources.md](references/methodology-sources.md) when current official standards or the skill's design provenance matter.
 
