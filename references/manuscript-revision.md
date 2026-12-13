@@ -30,7 +30,7 @@ Work on a branch. Treat commits, merges, pushes, and submissions as separate ext
 
 ## 2. Diagnose with measurements
 
-Measure before rewriting, so that "too dense" becomes a concrete target. Strip floats, math, citations, and commands. Split sentences on terminal punctuation followed by a capital letter, and treat paragraph breaks and run-in headings as boundaries so that they do not create false long sentences.
+Use measurements to locate passages worth rereading. Preserve a clear sentence that holds a necessary comparison together, even when it exceeds a target. For prose counts, strip floats, math, citations, and commands. Split sentences on terminal punctuation followed by a capital letter, and treat paragraph breaks and run-in headings as boundaries so that they do not create false long sentences.
 
 | Measurement | What it reveals | Starting target, calibrate to the venue |
 |---|---|---|
@@ -52,7 +52,9 @@ Record the measurements. Re-run them after each pass and report before-and-after
 
 ## 3. Build the insight backbone and relocation ledger
 
-Write four to six one-sentence insight statements that the evidence supports, including any inconclusive or null result stated plainly. Tag every main-text paragraph with the insight it serves. A paragraph that serves none moves to the appendix. The insight tags are internal scaffolding and never appear in the manuscript.
+Recover the central question and the smallest set of findings the evidence supports, including any consequential null or inconclusive result. Use the opening and comparison checks in [paper-writing.md](paper-writing.md#find-the-question-that-organizes-the-paper). In working notes, summarize what each paragraph lets the reader understand or ask next. Keep essential setup, assumptions, examples, and counterevidence in the main text. Merge repetition, restore missing reasoning, and relocate supporting detail only when the argument still works without it.
+
+If a paragraph still reads like a list and the next inference is unclear, use the [optional writing cases](paper-writing.md#choose-a-writing-case-when-needed) for that specific difficulty. Keep the original if the rewrite adds drama without explaining a decision.
 
 Keep a relocation ledger with one row per number, caveat, pointer, or table that leaves the main text. Record where it now lives. Move numbers verbatim; do not round them on the way out. Before finishing, confirm that every scope limit and every caveat that changes interpretation still appears in the main text.
 
@@ -60,26 +62,25 @@ Keep a relocation ledger with one row per number, caveat, pointer, or table that
 
 ### Sentences
 
-- Put one claim in each sentence. Place the subject and main verb early, and use the active voice where the actor is the authors.
+- Give each sentence a clear focus. Keep closely related clauses together when the relationship carries the insight. Place the subject and main verb early where possible.
 - Avoid semicolon chains, nested clauses, and stacked negation. State what holds.
-- Allow at most about one parenthetical per paragraph. Move section and appendix pointers to the end of a sentence or paragraph.
+- Move a parenthetical or appendix pointer if it separates the terms of a comparison or interrupts the main verb.
 - Replace idioms with literal verbs.
-- Shape each paragraph as claim, then evidence with one or two numbers, then meaning.
+- Keep the sentence that explains why a comparison matters. Test whether a generic closing sentence could be replaced by the particular unresolved question that motivates the next paragraph.
 - Avoid over-correction. Uniformly short sentences read as staccato, so keep some two-clause sentences that link cause and consequence.
 
 ### Register
 
 Apply [paper-writing.md](paper-writing.md), section "Write venue-grade prose". In addition:
 
-- Title result subsections as claims, not as topics or questions.
-- Open each result subsection with its insight as a declarative sentence, and close with what it implies.
-- State the guiding research question once, early.
-- State the design's main inferential limit, such as "observational", once and clearly in the main text instead of hedging every sentence.
+- Use a finding as a heading when the evidence supports a short, accurate answer. A question works when competing answers need to stay open until the comparison.
+- Establish the guiding question early. Return to it when a new result changes the answer. Check that the heading, opening, and closing sentences add distinct information.
+- State the design's main inferential limit clearly. Repeat it wherever a reader could otherwise take a standalone statement, such as an abstract or caption, too broadly.
 
 ### Numbers
 
 - Keep the abstract to a few numbers. Qualitative ranges are acceptable when exact values appear in the body.
-- Keep about two numbers per results paragraph. Round only when rounding cannot change a conclusion, and keep exact values in tables.
+- Keep the values needed to reconstruct the contrast, including the comparator, uncertainty, and any tradeoff. Move the rest to a display. Round only when rounding cannot change a conclusion, and keep exact values in tables.
 - Put intervals in tables. Use one in prose only when the interval is itself the finding, as with an inconclusive comparison.
 - When prose rounds or restates a number, trace it to the exact source value and record the check.
 
@@ -89,9 +90,9 @@ Build a glossary with one prose term per concept and a separate display symbol f
 
 ### Structure
 
-- Move implementation settings and configuration tables to the appendix. Keep one sentence that states the effective difference between conditions.
+- Move secondary configuration details to the appendix. Keep the settings that change how the reader interprets the comparison in the main text.
 - Fold thin subsections into the finding they support.
-- Give an inconclusive result its own claim-titled subsection instead of burying it.
+- Put an inconclusive result beside the claim it limits. Give it a subsection when the interpretation needs space.
 - Consider a discussion that contains a findings-to-implications table (finding, evidence, implication), why the result matters for the stakeholders or threat model, recommendations for practice, any decision rule the evidence cannot yet satisfy, and short boundary tests.
 - Keep the conclusion to a few sentences that restate the insights at their supported scope.
 

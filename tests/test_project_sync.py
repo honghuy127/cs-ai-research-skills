@@ -220,6 +220,22 @@ def test_all_references_are_routed_from_the_entrypoint() -> None:
         assert relative in entrypoint, f"unrouted reference: {relative}"
 
 
+def test_writing_cases_are_individually_reachable_on_demand() -> None:
+    references = ROOT / "references"
+    guide = (references / "paper-writing.md").read_text(encoding="utf-8")
+    cases = set((references / "writing-cases").glob("*.md"))
+    linked = {
+        references / target
+        for target in re.findall(r"\]\((writing-cases/[^)#]+\.md)\)", guide)
+    }
+    assert cases and cases == linked
+    assert "writing-cases/" not in SKILL.read_text(encoding="utf-8")
+    for case in cases:
+        # A selected case should work in isolation, without opening another local file.
+        links = re.findall(r"\]\(([^)]+)\)", case.read_text(encoding="utf-8"))
+        assert links and all(link.startswith("https://") for link in links), case
+
+
 def test_all_helpers_and_assets_are_discoverable_from_instructions() -> None:
     instruction_files = [SKILL, *(ROOT / "references").glob("*.md")]
     instructions = "\n".join(path.read_text(encoding="utf-8") for path in instruction_files)

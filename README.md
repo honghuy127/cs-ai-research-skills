@@ -8,6 +8,10 @@ An Agent Skills-compatible package for rigorous computer science and AI research
 
 The primary skill follows the [Agent Skills specification](https://agentskills.io/specification): a lean `SKILL.md` router loads focused reference playbooks on demand, so an agent only reads the guidance relevant to the current task.
 
+For manuscript work, the [writing case selector](references/paper-writing.md#choose-a-writing-case-when-needed) links each reader question to an optional example. Contributors can use the [case library plan](WRITING_CASES_PLAN.md) to add and evaluate one case at a time.
+
+Use English for repository documentation, development notes, examples and commit messages. Developer conversations with an assistant can be in Vietnamese. Preserve source text when the original wording is part of the evidence.
+
 ![Skill architecture: SKILL.md routes a task to the smallest complete workflow of phase playbooks; every phase closes at a decisive gate, and provenance lives in the project .research/ dossier maintained with scripts/.](figures/fig-001-skill-architecture.svg)
 
 The figure's editable source is [figures/fig-001-skill-architecture.drawio](figures/fig-001-skill-architecture.drawio); regenerate the exports with `python3 scripts/render_drawio.py figures/fig-001-skill-architecture.drawio` after any edit.
@@ -226,7 +230,7 @@ Notes on the audit:
 python3 -m pip install -r requirements-dev.txt
 ruff check scripts tools tests
 python3 -m pytest tests/ -v
-python3 scripts/check_markdown.py *.md references/*.md assets/*.md figures/*.md skills/*/*.md skills/*/*/*.md --strict
+python3 scripts/check_markdown.py *.md references/*.md references/writing-cases/*.md assets/*.md figures/*.md skills/*/*.md skills/*/*/*.md --strict
 ```
 
 To catch problems offline before they reach CI, enable the tracked hooks once per checkout:
