@@ -222,14 +222,20 @@ def test_all_references_are_routed_from_the_entrypoint() -> None:
 
 def test_writing_cases_are_individually_reachable_on_demand() -> None:
     references = ROOT / "references"
-    guide = (references / "paper-writing.md").read_text(encoding="utf-8")
-    cases = set((references / "writing-cases").glob("*.md"))
-    linked = {
-        references / target
-        for target in re.findall(r"\]\((writing-cases/[^)#]+\.md)\)", guide)
-    }
-    assert cases and cases == linked
-    assert "writing-cases/" not in SKILL.read_text(encoding="utf-8")
+    library = references / "writing-cases"
+    selector = library / "index.md"
+    cases = set(library.glob("*.md")) - {selector}
+
+    def library_links(source: Path) -> list[Path]:
+        targets = re.findall(r"\]\(([^)#]+\.md)(?:#[^)]*)?\)", source.read_text(encoding="utf-8"))
+        paths = ((source.parent / target).resolve() for target in targets)
+        return [path for path in paths if path.parent == library]
+
+    # A local rewrite can reach any example without going through a manuscript guide.
+    for guide in (SKILL, references / "paper-writing.md", references / "manuscript-revision.md"):
+        assert library_links(guide) == [selector], guide
+    routes = library_links(selector)
+    assert cases and set(routes) == cases and len(routes) == len(cases)
     for case in cases:
         # A selected case should work in isolation, without opening another local file.
         links = re.findall(r"\]\(([^)]+)\)", case.read_text(encoding="utf-8"))

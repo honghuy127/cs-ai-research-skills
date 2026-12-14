@@ -87,7 +87,29 @@ Treat automated audits as structural evidence only. Do not let a passing script 
 
 ## 4. Route phase-specific gates to their references
 
-Each phase reference owns the detailed criteria for its gate. Load the reference and apply its gate section with the protocol above; do not maintain a second criteria list here. In a `Gate: <name>` report line, use the gate names from the numbered list in SKILL.md.
+Use the gate names below in reports. Apply only the relevant gates. For each one, consult the canonical criteria in the corresponding section or linked phase reference.
+
+Typical gates are:
+
+1. Problem gate: important, precise, scoped, and falsifiable or otherwise answerable.
+2. Literature gate: nearest work and the claimed gap are verified within a dated search scope.
+3. Proposal gate: problem, gap, objectives, methodology, resources, risks, and requirements align for approval or the next submission step.
+4. Feasibility, ethics, and policy gate: data, compute, access, skills, time, human-subjects determinations, licensing, dual use, and authority are credible.
+5. Design gate: claims map to constructs, comparisons, outcomes, uncertainty, and failure criteria.
+6. Implementation gate: the pipeline passes tests and records configuration, data lineage, environment, and provenance.
+7. Execution-evidence gate: claim-eligible runs follow the frozen design; deviations and failed runs are retained.
+8. AI and ML evaluation gate: tasks, baselines, metrics, trials, judges, and contamination controls support the evaluation claim.
+9. Analysis gate: inputs are frozen, inference matches the design, uncertainty is quantified, and provenance is preserved.
+10. Figure gate: every figure traces from its editable source through the rendered export to named manuscript claims.
+11. Writing gate: claims, tables, figures, citations, limitations, and artifacts agree.
+12. Formatting gate: the compile log, rendered pages, files, and metadata satisfy the current venue contract.
+13. Office document gate: the document's structure, provenance, and content satisfy the recorded document contract, with no executed macros or embedded code.
+14. Markdown gate: the source passes structural checks, the render target is inspected, and every number and claim traces to a recorded source.
+15. Review gate: every criticism is evidence-backed, calibrated, actionable, and policy-compliant.
+16. Talk gate: the deck traces to the claim map, rendered slides are inspected, and every number agrees with its recorded source.
+17. GitHub gate: repository state changes and releases carry explicit authorization, provenance, and secret or supply-chain checks.
+18. Ethics and policy response gate: raised concerns are investigated, answered, and recorded with their outcome.
+19. Submission or release gate: the external action has explicit authorization, final consistency, current official rules, and sanitized artifacts.
 
 | Gate | Canonical criteria |
 |---|---|

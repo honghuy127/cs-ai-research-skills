@@ -8,7 +8,7 @@ An Agent Skills-compatible package for rigorous computer science and AI research
 
 The primary skill follows the [Agent Skills specification](https://agentskills.io/specification): a lean `SKILL.md` router loads focused reference playbooks on demand, so an agent only reads the guidance relevant to the current task.
 
-For manuscript work, the [writing case selector](references/paper-writing.md#choose-a-writing-case-when-needed) links each reader question to an optional example. Contributors can use the [case library plan](WRITING_CASES_PLAN.md) to add and evaluate one case at a time.
+For a [self-contained passage](SKILL.md#edit-a-passage-from-supplied-evidence), work from the supplied evidence. The optional [writing case selector](references/writing-cases/index.md) links a reader question to one example without loading the manuscript guides. Contributors can use the [case library plan](WRITING_CASES_PLAN.md) to add and evaluate one case at a time.
 
 Use English for repository documentation, development notes, examples and commit messages. Developer conversations with an assistant can be in Vietnamese. Preserve source text when the original wording is part of the evidence.
 
