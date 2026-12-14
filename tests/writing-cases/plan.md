@@ -35,7 +35,17 @@ Use identical frozen input, model and instructions in two fresh sessions. Remove
 
 ### Reproduction limits
 
-The [baseline](step-02-baseline.md#run-conditions) uses `f8f9daa`. The compact ten-case entry point is in `a79aa7a`. Commit `f78ebd2` preserves the forty-case library before cleanup. Use the recorded hashes to identify earlier snapshots. Intermediate edits and the random draws were not all saved as separate artifacts. The recorded pair order permits replay, but a digest alone cannot restore a missing draft. Do not assume a current link still points to the version tested.
+The [baseline](step-02-baseline.md#run-conditions) uses `f8f9daa`. [PR #35](https://github.com/honghuy127/cs-ai-research-skills/pull/35) was squash-merged as `fb979df`. A fresh clone of `main` may lack the two earlier commits. From a clone whose `origin` points to the upstream repository, fetch the PR history and inspect both snapshots without switching branches.
+
+```bash
+git fetch origin refs/pull/35/head
+git show a79aa7a:SKILL.md
+git show f78ebd2:references/writing-cases/index.md
+```
+
+Use `a79aa7a` for the compact ten-case workflow and `f78ebd2` for the forty-case library before cleanup. For a replay, extract the full tree at the chosen commit into an empty directory with `git archive <commit> | tar -x -C <directory>`. Give the writer only the runtime files described in the trial.
+
+Intermediate edits and the random draws were not all saved as separate artifacts. The recorded pair order permits replay, but a digest alone cannot restore a missing draft. Do not assume a current link still points to the version tested.
 
 ## Single-case procedure
 

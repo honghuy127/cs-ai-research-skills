@@ -7,12 +7,17 @@ import re
 import shutil
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
+import zlib
 from pathlib import Path
+from urllib.parse import unquote
 
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILL = ROOT / "SKILL.md"
+ARCHITECTURE = ROOT / "figures/fig-001-skill-architecture.drawio"
+WRITING = ROOT / "figures/fig-002-scientific-writing.drawio"
 
 
 def skill_name() -> str:
@@ -236,6 +241,9 @@ def test_writing_cases_are_individually_reachable_on_demand() -> None:
         assert library_links(guide) == [selector], guide
     routes = library_links(selector)
     assert cases and set(routes) == cases and len(routes) == len(cases)
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert f"{len(cases)} cases" in readme
+    assert "(references/writing-cases/index.md)" in readme
     for case in cases:
         # A selected case should work in isolation, without opening another local file.
         links = re.findall(r"\]\(([^)]+)\)", case.read_text(encoding="utf-8"))
@@ -281,20 +289,75 @@ def test_executables_share_one_runtime_contract(monkeypatch: pytest.MonkeyPatch)
     assert drawio.PLACEHOLDERS is contract.PLACEHOLDERS
 
 
-def test_architecture_figure_lists_every_helper() -> None:
-    figure = ROOT / "figures" / "fig-001-skill-architecture.drawio"
-    if not figure.is_file():
-        return
-    source = figure.read_text(encoding="utf-8")
+def test_architecture_inventory_matches_the_skill() -> None:
+    cells = ET.parse(ARCHITECTURE).iterfind(".//mxCell[@vertex='1']")
+    labels = {cell.attrib["id"]: re.sub(r"<[^>]+>", " ", cell.attrib["value"]) for cell in cells}
     for path in sorted((ROOT / "scripts").glob("*.py")):
-        assert path.name in source, f"architecture figure omits helper: {path.name}"
+        assert path.name in labels["scripts"], f"architecture figure omits helper: {path.name}"
+    playbooks = list((ROOT / "references").glob("*.md"))
+    assert f"{len(playbooks)} reference playbooks" in labels["references"]
+    assert "companion" in labels["references"].lower()
+    gates = (ROOT / "references/quality-gates.md").read_text(encoding="utf-8")
+    gate_names = re.findall(r"^\d+\. [^\n:]+ gate:", gates, re.MULTILINE)
+    assert gate_names and f"{len(gate_names)} gates" in labels["step-gate"]
+    chains = re.findall(r"(?:NOT_ASSESSED|PROPOSED)(?: → [A-Z_]+)+", SKILL.read_text(encoding="utf-8"))
+    assert len(chains) == 2
+    for chain in chains:
+        assert chain in labels["truth-states"]
 
 
-def test_architecture_exports_match_playbook_count() -> None:
-    count = len(list((ROOT / "references").glob("*.md")))
-    label = f"{count} reference playbooks"
-    for suffix in (".drawio", ".svg"):
-        source = (ROOT / "figures" / f"fig-001-skill-architecture{suffix}").read_text(
-            encoding="utf-8"
-        )
-        assert label in source
+def diagram_edges(path: Path) -> set[tuple[str, str]]:
+    return {
+        (edge.attrib["source"], edge.attrib["target"])
+        for edge in ET.parse(path).iterfind(".//mxCell[@edge='1']")
+    }
+
+
+def test_passage_edits_can_bypass_examples_and_research_gates() -> None:
+    assert diagram_edges(ARCHITECTURE) == {
+        ("router", "passage"), ("passage", "return-text"),
+        ("passage", "writing-cases"), ("writing-cases", "return-text"),
+        ("router", "step-classify"), ("step-classify", "references"),
+        ("references", "step-gate"),
+    }
+
+
+def test_writing_figure_checks_direct_unmatched_and_matched_edits() -> None:
+    assert {
+        ("question", "direct"), ("direct", "check"),
+        ("question", "selector"), ("selector", "check"),
+        ("selector", "case"), ("case", "check"),
+    } <= diagram_edges(WRITING)
+
+
+def embedded_png_source(png: Path) -> str:
+    # Desktop -e stores URL-encoded XML in a compressed PNG text chunk.
+    data = png.read_bytes()
+    assert data.startswith(b"\x89PNG\r\n\x1a\n")
+    marker = b"zTXtmxGraphModel\x00\x00"
+    offset = data.find(marker)
+    assert offset >= 0, f"Re-export {png.name} with -e"
+    length = int.from_bytes(data[offset - 4:offset], "big")
+    compressed = data[offset + len(marker):offset + 4 + length]
+    inflater = zlib.decompressobj()
+    encoded = inflater.decompress(compressed, 8 * 1024 * 1024)
+    assert inflater.eof, f"Invalid or oversized diagram in {png.name}"
+    return unquote(encoded.decode("utf-8"))
+
+
+def diagram_cells(xml: str) -> str:
+    # SVG export changes editor settings such as page visibility and grid.
+    cells = ET.fromstring(xml).find("./diagram/mxGraphModel/root")
+    assert cells is not None
+    return ET.canonicalize(ET.tostring(cells, encoding="unicode"), strip_text=True)
+
+
+@pytest.mark.parametrize("source", [ARCHITECTURE, WRITING], ids=lambda path: path.stem)
+def test_readme_figure_exports_match_source(source: Path) -> None:
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    svg, png = source.with_suffix(".svg"), source.with_suffix(".png")
+    for artifact in (source, svg, png, source.with_suffix(".plan.md")):
+        assert artifact.is_file() and f"(figures/{artifact.name})" in readme
+    expected = diagram_cells(source.read_text(encoding="utf-8"))
+    assert diagram_cells(ET.parse(svg).getroot().attrib["content"]) == expected, svg
+    assert diagram_cells(embedded_png_source(png)) == expected, png
