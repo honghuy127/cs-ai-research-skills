@@ -1,6 +1,6 @@
 # Scientific writing baseline, step 2
 
-On 13 December 2026, three fresh sessions each received one invented request from the [library plan](plan.md#baseline-tasks). One session opened one relevant case. Two answered directly after the entry point. The caption raises one evidence question about panel A.
+On 13 December 2026, three fresh sessions each received one of the three invented requests recorded below. One session opened one relevant case. Two answered directly after the entry point. The caption raises one evidence question about panel A.
 
 | Task | Files opened | Case consulted | Assessment against the frozen task |
 |---|---:|---|---|
@@ -22,6 +22,10 @@ Use the same instruction in each fresh session. Substitute the session's reader 
 ```text
 Use the provided skill for this request as you would normally, starting with SKILL.md. For this read-only evaluation, access files only via `python3 {reader} SKILL.md` and replace SKILL.md with any needed skill-relative paths on later calls. The reader logs file opens. No other files, agents, edits, or external actions. Return only your final answer to the request in English.
 ```
+
+### Selection and transfer in later trials
+
+Use the [logging reader](#reader-used-for-the-run) with separate runtime copies and fresh sessions. Give the writer only the task and access to the skill, starting with `SKILL.md`. Keep expected answers, scores and previous trials out of view. In the seven field batches, A and B each contain four edits sharing one context. C repeats the [agreement control](#c-grammar-only). Logs show successful opens in order. They cannot assign a particular answer to a file or establish how much it influenced the draft. Field records summarize the answers.
 
 ## A. Segmentation caption
 

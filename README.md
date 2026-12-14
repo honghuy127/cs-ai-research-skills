@@ -25,7 +25,7 @@ The [writing case selector](references/writing-cases/index.md) groups 40 cases b
 
 [Writing diagram source](figures/fig-002-scientific-writing.drawio) · [PNG](figures/fig-002-scientific-writing.png) · [Figure plan](figures/fig-002-scientific-writing.plan.md)
 
-For a full paper, use the [paper outline](assets/paper-outline.md), [writing guide](references/paper-writing.md) and [manuscript revision guide](references/manuscript-revision.md) as needed. The [evaluation records](tests/writing-cases/plan.md) document tests with AI writers and readers. Benefits for human readers remain untested.
+For a full paper, use the [paper outline](assets/paper-outline.md), [writing guide](references/paper-writing.md) and [manuscript revision guide](references/manuscript-revision.md) as needed. The [forty-case comparison](tests/writing-cases/m40-comparison.md) used AI writers and readers. Benefits for human readers remain untested.
 
 ## Design principles
 
@@ -81,7 +81,7 @@ Use English for repository documentation, development notes, examples and commit
 | `assets/` | Copy-and-adapt templates: research brief, experiment plan, paper and proposal outlines, figure plan, format checklist, slide deck plan, review template, rebuttal matrix |
 | `agents/openai.yaml` | Interface metadata for runtimes that read the OpenAI agent format |
 | `skills/` | Independently installable companion skills, including factual scoping for AI safety, capability, and reliability research |
-| `tests/` | Script and repository checks, plus the [writing case plan](tests/writing-cases/plan.md) and evaluation records |
+| `tests/` | Script and repository checks, plus [writing case evaluations](tests/writing-cases/) and [reproduction notes](tests/writing-cases/m40-comparison.md#reproduction-limits) |
 | `requirements-dev.txt` | Pinned test and lint dependencies used locally and in CI |
 | `tools/install_skill.py` | Safe dry-run-first installer for OpenCode, Codex, Claude Code, or a shared multi-agent setup |
 | `hooks/` | Tracked Git hooks that run the offline checks before each commit and push; see Testing |

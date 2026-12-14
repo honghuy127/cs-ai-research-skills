@@ -25,7 +25,7 @@ Revise four independent passages for scientists outside the field. Use one relev
 
 ## Drafts and reading order
 
-Under the [blinded protocol](plan.md#blinded-comparisons), reader 1 saw the order below and reader 2 saw its reverse.
+Under the [blinded protocol](pilot-comparison.md#drafts-and-reading-order), reader 1 saw the order below and reader 2 saw its reverse.
 
 ### Pair 1
 
@@ -102,6 +102,36 @@ A new blind reader saw this draft second against the original control after a fr
 
 One additional session repeated the four edits with the full library available and the sentence requesting examples removed. It opened only `SKILL.md`. It retained all main comparisons and limitations, including the 12 repairs and 12 regressions, but again used the ambiguous phrase “both taggers”. A single unprompted session gives no estimate of use frequency.
 
-Using the [same tokenizer and full-file method](passage-context.md#method-and-limits) on the final snapshot, the unchanged entry point costs 1,501 file tokens. The selector grew from 368 tokens at ten cases to 1,058 at forty. Individual cases range from 177 to 300 tokens, with a median of 212. Reading the entry point, selector and one median case totals 2,771 tokens. Reading all forty case files alone would add 8,797 tokens. These counts exclude prompts, responses and caching.
+Using the [same tokenizer and full-file method](passage-context.md#method-and-limits) on the pre-cleanup snapshot (`f78ebd2`), the unchanged entry point costs 1,501 file tokens. The selector grew from 368 tokens at ten cases to 1,058 at forty. Individual cases range from 177 to 300 tokens, with a median of 212. Reading the entry point, selector and one median case totals 2,771 tokens. Reading all forty case files alone would add 8,797 tokens. These counts exclude prompts, responses and caching.
 
 **Decision.** Retain the optional one-case route and stop at forty. The observed checks give no recurring selection failure that warrants an extra navigation layer. Further expansion needs a distinct unmet reader question. Testing unprompted use on human-authored drafts with human readers remains open.
+
+## Follow-up after selector cleanup
+
+**Selection.** Two fresh AI sessions used the same entry point with different selectors. Each session requested one example per edit. Both opened the same six cases in order. The three pairs shared facts but asked different questions.
+
+| Shared facts | First decision | Second decision |
+|---|---|---|
+| A diner praises the food but criticizes the service | Try the food label | Explain why two spans are valid |
+| A ridge disappears after smoothing and another break lies outside the inset | Locate the change | Limit the claim to the crop |
+| A recorded violin and two synthetic versions | Interpret listener votes | Identify the reference |
+
+**Optional use.** Repeating the [short edits](step-05-evaluation.md) opened the interval and tradeoff cases. The grammar control alone opened only `SKILL.md`. So did the [four unprompted edits](m40-comparison.md#reading-cost-and-optional-use). One replay correctly separated each tagger's total from their overlap but inferred that comprehension had never been tested. The prompt only ruled out transcripts. We clarified the distinction between missing reports and missing tests. A fresh session opened only `SKILL.md`, retained the separate totals and left comprehension open.
+
+**Workflow checks.** In separate synthetic trials, writers declined to bootstrap an interval from two means, qualified a speed claim with nine slower queries, kept a pilot provisional pending missing outputs and checked policy before accepting confidential review material.
+
+**Reading cost.** Against `f78ebd2`, the [full-file estimate](passage-context.md#method-and-limits) for the entry point rose from 1,501 to 1,557 tokens. The selector fell from 1,058 to 682. With one median case (212 tokens), the total fell from 2,771 to 2,451. These checks measure file size and observed choices in a few AI sessions. They leave human comprehension and typical usage open.
+
+## Reproduction limits
+
+The [baseline](step-02-baseline.md#run-conditions) uses `f8f9daa`. [PR #35](https://github.com/honghuy127/cs-ai-research-skills/pull/35) was squash-merged as `fb979df`. A fresh clone of `main` may lack the two earlier commits. From a clone whose `origin` points to the upstream repository, fetch the PR history and inspect both snapshots without switching branches.
+
+```bash
+git fetch origin refs/pull/35/head
+git show a79aa7a:SKILL.md
+git show f78ebd2:references/writing-cases/index.md
+```
+
+Use `a79aa7a` for the compact ten-case workflow and `f78ebd2` for the forty-case library before cleanup. For a replay, extract the full tree at the chosen commit into an empty directory with `git archive <commit> | tar -x -C <directory>`. Give the writer only the runtime files described in the trial.
+
+Intermediate edits and the random draws were not all saved as separate artifacts. The recorded pair order permits replay, but a digest alone cannot restore a missing draft. Do not assume a current link still points to the version tested.

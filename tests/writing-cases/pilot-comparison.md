@@ -22,7 +22,7 @@ Edit these three independent passages in English. For each, consult one relevant
 
 ## Drafts and reading order
 
-Under the [blinded protocol](plan.md#blinded-comparisons), reader 1 saw the order below and reader 2 saw its reverse.
+Use identical frozen input, model and instructions in two fresh sessions. Remove the case directory from one runtime and let both writers proceed if the selector is absent. Hide the conditions and source material from two independent readers. Randomize the first position separately for each pair. Reader 1 saw the order below and reader 2 saw its reverse. Ask for the finding, decisive comparison and main limitation before judging clarity. Allow ties. Compare both drafts to the frozen evidence separately. Record errors and conflicting judgments. Keep failures when repeating a trial.
 
 ### Pair 1
 

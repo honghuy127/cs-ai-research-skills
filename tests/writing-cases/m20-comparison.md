@@ -23,7 +23,7 @@ Revise these independent passages for a cross-disciplinary audience. Consult one
 
 ## Drafts and reading order
 
-Under the [blinded protocol](plan.md#blinded-comparisons), reader 1 saw the order below and reader 2 saw its reverse.
+Under the [blinded protocol](pilot-comparison.md#drafts-and-reading-order), reader 1 saw the order below and reader 2 saw its reverse.
 
 ### Pair 1
 

@@ -8,7 +8,7 @@
 
 ## Run record
 
-See the [shared selection protocol](plan.md#selection-and-transfer).
+See the [shared selection protocol](step-02-baseline.md#selection-and-transfer-in-later-trials).
 
 Selector SHA-256 at the time of testing was `84e9fddd3fcdb94a3fbe4b1130ea07d1b98876c2a0bfd950998f4766c12ec0a0`.
 
