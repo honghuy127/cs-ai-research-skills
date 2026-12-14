@@ -4,17 +4,28 @@
 [![Python](https://img.shields.io/badge/python-3.10--3.14-blue)](https://www.python.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-An Agent Skills-compatible package for rigorous computer science and AI research, tested for OpenCode, Codex, and Claude Code. It guides an AI agent through idea construction, literature synthesis, novelty and feasibility checks, proposals, experimental design, implementation, evaluation, statistical analysis, reproducibility, paper writing, figure and diagram preparation, formatting checks, office document analysis and authoring, presentation slides, peer review, and rebuttals, with evidence discipline enforced at every step.
+Use this skill to investigate a research question, design and evaluate experiments, or write and review a paper. It follows the [Agent Skills specification](https://agentskills.io/specification) and supports OpenCode, Codex and Claude Code.
 
-The primary skill follows the [Agent Skills specification](https://agentskills.io/specification): a lean `SKILL.md` router loads focused reference playbooks on demand, so an agent only reads the guidance relevant to the current task.
+The [entry point](SKILL.md) checks authority, sensitive material and overlap with other skills first. The evidence a task needs then determines how much the agent reads.
 
-For a [self-contained passage](SKILL.md#edit-a-passage-from-supplied-evidence), work from the supplied evidence. The optional [writing case selector](references/writing-cases/index.md) links a reader question to one example without loading the manuscript guides.
+- **Edit a [self-contained passage](SKILL.md#edit-a-passage-from-supplied-evidence).** Supply a paragraph or caption and the facts it can use. The agent returns the revision directly. For grammar alone, it gives just the correction.
+- **Follow the [research workflow](SKILL.md#research-workflow).** A new analysis, source check, manuscript-wide revision or formal review calls for the relevant playbooks and gates. Even a single sentence can take this route if it needs new evidence.
 
-Use English for repository documentation, development notes, examples and commit messages. Developer conversations with an assistant can be in Vietnamese. Preserve source text when the original wording is part of the evidence.
+![A passage edit can go straight to the revised text or use a writing case. Research tasks select playbooks and gates by deliverable and trace claims to sources or runs.](figures/fig-001-skill-architecture.svg)
 
-![Skill architecture: SKILL.md routes a task to the smallest complete workflow of phase playbooks; every phase closes at a decisive gate, and provenance lives in the project .research/ dossier maintained with scripts/.](figures/fig-001-skill-architecture.svg)
+[Architecture source](figures/fig-001-skill-architecture.drawio) · [PNG](figures/fig-001-skill-architecture.png) · [Figure plan](figures/fig-001-skill-architecture.plan.md)
 
-The figure's editable source is [figures/fig-001-skill-architecture.drawio](figures/fig-001-skill-architecture.drawio); regenerate the exports with `python3 scripts/render_drawio.py figures/fig-001-skill-architecture.drawio` after any edit.
+## Scientific writing
+
+“Accuracy stayed at 90%” can leave a reader wondering whether the revised model still misses the same questions. The [paired errors case](references/writing-cases/paired-errors.md) shows how to answer that question when item-level comparisons exist. If only the two scores survive, the overlap remains unknown.
+
+The [writing case selector](references/writing-cases/index.md) groups 40 cases by reader question. Open it when someone asks for an example or a writing decision remains unclear. Read one matching case, skip the examples if none fits, and open another only for a separate decision or a requested comparison. Use the manuscript's evidence throughout.
+
+![A clear edit needs no example. An uncertain writer can select one case or skip it if none fits. An invented example shows three corrected errors and three new errors behind equal scores.](figures/fig-002-scientific-writing.svg)
+
+[Writing diagram source](figures/fig-002-scientific-writing.drawio) · [PNG](figures/fig-002-scientific-writing.png) · [Figure plan](figures/fig-002-scientific-writing.plan.md)
+
+For a full paper, use the [paper outline](assets/paper-outline.md), [writing guide](references/paper-writing.md) and [manuscript revision guide](references/manuscript-revision.md) as needed. The [evaluation records](tests/writing-cases/plan.md) document tests with AI writers and readers. Benefits for human readers remain untested.
 
 ## Design principles
 
@@ -58,10 +69,14 @@ For research integrity reviews, an auditor can supply a frozen JSON contract to 
 
 ## Repository layout
 
+Use English for repository documentation, development notes, examples and commit messages. Developer conversations with an assistant can be in Vietnamese. Preserve source text when the original wording is part of the evidence.
+
 | Path | Contents |
 |---|---|
 | `SKILL.md` | Entry point and router; loads references per task intent |
 | `references/` | Reference playbooks: phase workflows (literature, design, evaluation, analysis, writing, manuscript revision, figures and diagrams, formatting, office documents, Markdown documents, presentation slides, GitHub collaboration, review, ethics) plus cross-cutting gate, contract-and-state, operating-mode, methodology-sources, research integrity, and orchestration references |
+| `references/writing-cases/` | Optional [selector](references/writing-cases/index.md) and independent examples for individual writing decisions |
+| `figures/` | Editable diagrams, figure plans and exports for this README. See [regeneration instructions](#regenerate-the-readme-figures). |
 | `scripts/` | Dossier tooling: `research_state.py`, `capture_run.py`, `audit_research.py`, plus the `validate_drawio.py` figure lint, the `render_drawio.py` headless drawio renderer, the `check_latex_log.py` build-log checker, the `check_office.py` Office package checker, and the `check_markdown.py` Markdown checker; `research_contract.py` holds the shared controlled vocabularies, and `research_integrity.py` implements the optional protected-contract checks |
 | `assets/` | Copy-and-adapt templates: research brief, experiment plan, paper and proposal outlines, figure plan, format checklist, slide deck plan, review template, rebuttal matrix |
 | `agents/openai.yaml` | Interface metadata for runtimes that read the OpenAI agent format |
@@ -133,7 +148,7 @@ Any runtime implementing the Agent Skills specification can load `SKILL.md` dire
 
 The companion does not provide an exemption from frontier-development or other safeguards, promise a classifier outcome, or help disguise restricted work. Size alone does not establish authorization or low risk. See its [entry point](skills/scope-ai-model-research/SKILL.md), [source-backed protocol](skills/scope-ai-model-research/references/scope-protocol.md), and [research packet](skills/scope-ai-model-research/assets/research-scope.md).
 
-When both skills are selected, the companion establishes the factual research scope and current authority, while the primary workflow handles experimental design, lifecycle evidence, provenance, and quality gates. Neither skill invokes or substitutes for the other silently. The primary [routing table](SKILL.md) offers the companion for AI model scoping, and the ethics preflight links its controlled-experiment protocol for authorized adversarial work.
+When both skills are selected, the companion establishes the factual research scope and current authority, while the primary workflow handles experimental design, lifecycle evidence, provenance, and quality gates. The primary skill [offers the companion](SKILL.md#select-by-deliverable) for AI model scoping and waits for the user's choice. The [ethics preflight](references/ethics-integrity-and-policy.md) links its controlled-experiment protocol for authorized adversarial work.
 
 Preview and apply its installation separately from the primary skill:
 
@@ -223,6 +238,23 @@ Notes on the audit:
 - During run capture, files over 64 MiB are not hashed and must carry an immutable external version (`--file-version PATH=ID` at capture time).
 - The manifest's `capture_environment` records where it was written, not where the run executed; pass the run's own hardware and service facts via `--resource`.
 - `research_state.py validate` and `status` inspect an existing dossier, `audit_research.py --json` emits a machine report, and every script documents its full flags under `--help`.
+
+## Regenerate the README figures
+
+Edit the `.drawio` source, update its figure plan and regenerate both exports with draw.io Desktop. The commands below use the `drawio` executable on PATH. On macOS you can also set `DRAWIO=/Applications/draw.io.app/Contents/MacOS/draw.io` first.
+
+```bash
+(
+  set -e
+  for source in figures/*.drawio; do
+    python3 scripts/validate_drawio.py "$source" --strict --min-font-size 12
+    "${DRAWIO:-drawio}" -x -f svg -e --svg-theme auto --embed-svg-fonts false -b 16 -o "${source%.drawio}.svg" "$source"
+    "${DRAWIO:-drawio}" -x -f png -e -s 2 -b 16 -o "${source%.drawio}.png" "$source"
+  done
+)
+```
+
+The `-e` flag embeds the diagram in each export so the [sync tests](tests/test_project_sync.py) can compare it with the source. Inspect the arrows, labels and contrast at README width after export. The headless helper described above is useful for previews but does not produce this embedded pair.
 
 ## Testing
 
