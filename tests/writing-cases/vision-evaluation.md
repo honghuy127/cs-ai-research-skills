@@ -8,7 +8,7 @@
 
 ## Run record
 
-Three fresh AI sessions each used a separate snapshot and the [logging reader](step-02-baseline.md#reader-used-for-the-run). A and B each received four independent edits together. C received only the [agreement control](step-02-baseline.md#c-grammar-only). The writers saw no scoring criteria or previous answers. Each session began at `SKILL.md`. The records below give requests and successful reads in order. The review above summarizes the answers. Shared context within a set means that file order alone cannot prove how a writer used each example.
+See the [shared selection protocol](plan.md#selection-and-transfer).
 
 Selector SHA-256 at the time of testing was `84e9fddd3fcdb94a3fbe4b1130ea07d1b98876c2a0bfd950998f4766c12ec0a0`.
 

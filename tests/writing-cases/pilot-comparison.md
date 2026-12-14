@@ -22,7 +22,7 @@ Edit these three independent passages in English. For each, consult one relevant
 
 ## Drafts and reading order
 
-Each writer used the same request in one fresh session. Reader 1 saw the drafts below in the listed order. Reader 2 saw each pair in reverse. The first position was sampled independently for each pair. Readers saw only numbered pairs with A and B labels. They restated findings, comparisons and limitations before judging clarity and accuracy. Ties were allowed.
+Under the [blinded protocol](plan.md#blinded-comparisons), reader 1 saw the order below and reader 2 saw its reverse.
 
 ### Pair 1
 
@@ -56,7 +56,7 @@ Each writer used the same request in one fresh session. Reader 1 saw the drafts 
 
 ## Files opened in order
 
-Each writer used the [logging reader](step-02-baseline.md#reader-used-for-the-run) with a separate copy of the same entry point and references. We removed the writing case directory from one copy. Both writers could proceed directly if the selector was absent. Logs count successful reads.
+Logs include successful reads only.
 
 Cases on
 

@@ -1,6 +1,6 @@
 # Could the source alone explain a high score?
 
-[Zech et al., abstract and Figure 1](https://journals.plos.org/plosmedicine/article/file?id=10.1371/journal.pmed.1002683&type=printable#page=1) report a useful baseline for interpreting a pooled pneumonia screening result.
+[Zech et al., Results, paragraph citing Table 2](https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1002683) report a useful baseline for interpreting a pooled pneumonia screening result.
 
 **Flat draft**
 
@@ -8,7 +8,7 @@
 
 **Illustrative revision**
 
-> How well could we rank pneumonia risk without inspecting a single radiograph? On the combined MSH–NIH test set, ranking patients by their hospital's pneumonia prevalence alone yielded an AUC of 0.861 (95% CI 0.855–0.866). The two sites had very different rates of pneumonia. How much of the image model's performance would survive a change of hospital?
+> How well could we rank pneumonia risk without inspecting a single radiograph? On the combined MSH–NIH test set, ranking cases by their hospital's pneumonia prevalence alone yielded an AUC of 0.861 (95% CI 0.855–0.866). The two sites had very different rates of pneumonia. How much of the image model's performance would survive a change of hospital?
 
 **Why it works.** A reader sees exactly how a high pooled score can arise before encountering the external evaluation. The number belongs to the site baseline. It cannot tell us which features the image model actually used.
 

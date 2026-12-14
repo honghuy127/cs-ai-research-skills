@@ -24,7 +24,7 @@ Resolve bundled paths from this file and project paths from the research root. U
 For a self-contained paragraph, caption or short explanation, work directly from the supplied facts. Grammar alone needs only the correction.
 
 - Open the [case selector](references/writing-cases/index.md) and one matching example only if requested or a writing decision remains unclear.
-- Answer the reader's question. Check arithmetic, comparator, units, direction, uncertainty and scope. Narrow unsupported claims. Nonsignificance alone cannot establish equivalence.
+- Answer the reader's question. Check arithmetic, comparator, units, direction, uncertainty and scope. For paired counts, use “each” for separate totals and “both” for shared items. Narrow unsupported claims. Distinguish “not reported” from “not tested”. Nonsignificance alone cannot establish equivalence.
 - Return the requested text and stop. Skip phase guides, reports and dossiers.
 
 Use the workflow below for new claims, new analysis or validation, source checks, whole manuscripts, layout, sensitive material, policy decisions or formal review. A local edit cannot certify a paper.
@@ -33,9 +33,9 @@ Use the workflow below for new claims, new analysis or validation, source checks
 
 Inspect relevant artifacts, decisions and existing state. Establish the deliverable, audience, role, authority and constraints. Ask only about material gaps. Label assumptions.
 
-Use the named [mode](references/operating-modes.md) or infer it. State it once. In `human-led` steps, flag adverse or conditional verdicts, follow the user's decision within safeguards and record waivers. In `agent-led` phases, stop on failure or blockage to fix, narrow or escalate. Record mode, changes and overrides in existing dossiers.
+Use the named [mode](references/operating-modes.md) or infer it and state it once. When the user directs each step (`human-led`), flag adverse or conditional verdicts, follow their decision within safeguards and record any waiver. When entrusted with a phase (`agent-led`), stop on failure or blockage to fix, narrow or escalate. Record the mode, changes and overrides in existing dossiers.
 
-Read the [research contract](references/research-contract-and-state.md) before creating, evaluating or changing claims, evidence, gates or state and when resuming. Match criteria to contribution and methodology. Create project-local `.research/` only when useful and authorized, never for one-off read-only reviews. Pure format checks may go directly to their guide.
+Read the [research contract](references/research-contract-and-state.md) before creating, evaluating or changing claims, evidence, gates or state and when resuming. Select the primary contribution and methodology before applying a rubric. Create project-local `.research/` only when useful and authorized, never for one-off read-only reviews. Pure format checks may go directly to their guide.
 
 ### Select by deliverable
 
@@ -45,8 +45,8 @@ Read relevant sections once as needed. Add [ethics and policy](references/ethics
 - [Experimental design](references/experimental-design.md), adding [AI and ML evaluation](references/cs-ai-evaluation.md) for AI, ML or agent evaluations. Use applicable design guidance with [implementation and reproduction](references/implementation-and-reproducibility.md) or [analysis and statistics](references/analysis-and-statistics.md), including results tables and plots.
 - [Paper writing](references/paper-writing.md). Add literature for related work or novelty, analysis for empirical verification, [revision](references/manuscript-revision.md) for manuscript-wide storytelling and consistency, [formatting](references/paper-formatting.md) for layout or page limits.
 - [Figures](references/figures-and-diagrams.md), [slides](references/presentation-slides.md) and formatting also use writing guidance for manuscript work. [Office documents](references/office-documents.md) with numbers require analysis guidance.
-- [Markdown](references/markdown-documents.md) and [GitHub](references/github-collaboration.md) together for GitHub documents. For repository actions include the relevant phase guide.
-- [Review and rebuttal](references/paper-review-and-rebuttal.md). Add writing for rebuttals or revision plans.
+- [Markdown](references/markdown-documents.md) for Markdown documents. Add [GitHub](references/github-collaboration.md) for GitHub delivery. Repository actions require GitHub and the relevant phase guide.
+- [Review and rebuttal](references/paper-review-and-rebuttal.md). Add ethics and policy for paper or artifact review, writing for rebuttals or revision plans.
 - [Integrity audits](references/research-integrity.md) and resumed projects also need the affected phase. For AI safety, capability, reliability or adversarial research scoping, offer [Scope AI Model Research](skills/scope-ai-model-research/SKILL.md) under the overlap rule. Retain applicable gates here.
 - [Orchestration](references/agent-orchestration.md) for end-to-end or parallel work. Delegate independent tasks when authorized and available, otherwise check sequentially. Give reviewers raw evidence without the intended answer. One coordinator reconciles handoffs.
 

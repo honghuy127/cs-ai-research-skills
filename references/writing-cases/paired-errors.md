@@ -4,7 +4,7 @@
 
 **Invented result**
 
-> On the same 100 questions, both systems answered 75 correctly and both missed seven. The revised model fixed ten of the baseline’s errors and introduced eight new ones. Accuracy rose from 83% to 85%, with changes in correctness on 18 questions.
+> On the same 100 questions, the systems were both correct on 75 questions and both wrong on seven. The revised model fixed ten of the baseline’s errors and introduced eight new ones. Accuracy rose from 83% to 85%, with changes in correctness on 18 questions.
 
 **Why it works.** A two-point rise is compatible with many patterns of repairs and regressions. Reporting both directions tells a reader how much the systems disagree on correctness. Two wrong answers might still differ in content.
 
