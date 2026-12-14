@@ -1,6 +1,6 @@
 # Scientific writing baseline, step 2
 
-On 13 December 2026, three fresh sessions each received one invented request from the [library plan](../../WRITING_CASES_PLAN.md#baseline-tasks). One session opened one relevant case. Two answered directly after the entry point. The caption raises one evidence question about panel A.
+On 13 December 2026, three fresh sessions each received one invented request from the [library plan](plan.md#baseline-tasks). One session opened one relevant case. Two answered directly after the entry point. The caption raises one evidence question about panel A.
 
 | Task | Files opened | Case consulted | Assessment against the frozen task |
 |---|---:|---|---|

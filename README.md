@@ -8,7 +8,7 @@ An Agent Skills-compatible package for rigorous computer science and AI research
 
 The primary skill follows the [Agent Skills specification](https://agentskills.io/specification): a lean `SKILL.md` router loads focused reference playbooks on demand, so an agent only reads the guidance relevant to the current task.
 
-For a [self-contained passage](SKILL.md#edit-a-passage-from-supplied-evidence), work from the supplied evidence. The optional [writing case selector](references/writing-cases/index.md) links a reader question to one example without loading the manuscript guides. Contributors can use the [case library plan](WRITING_CASES_PLAN.md) to add and evaluate one case at a time.
+For a [self-contained passage](SKILL.md#edit-a-passage-from-supplied-evidence), work from the supplied evidence. The optional [writing case selector](references/writing-cases/index.md) links a reader question to one example without loading the manuscript guides.
 
 Use English for repository documentation, development notes, examples and commit messages. Developer conversations with an assistant can be in Vietnamese. Preserve source text when the original wording is part of the evidence.
 
@@ -66,7 +66,7 @@ For research integrity reviews, an auditor can supply a frozen JSON contract to 
 | `assets/` | Copy-and-adapt templates: research brief, experiment plan, paper and proposal outlines, figure plan, format checklist, slide deck plan, review template, rebuttal matrix |
 | `agents/openai.yaml` | Interface metadata for runtimes that read the OpenAI agent format |
 | `skills/` | Independently installable companion skills, including factual scoping for AI safety, capability, and reliability research |
-| `tests/` | End-to-end tests for the scripts |
+| `tests/` | Script and repository checks, plus the [writing case plan](tests/writing-cases/plan.md) and evaluation records |
 | `requirements-dev.txt` | Pinned test and lint dependencies used locally and in CI |
 | `tools/install_skill.py` | Safe dry-run-first installer for OpenCode, Codex, Claude Code, or a shared multi-agent setup |
 | `hooks/` | Tracked Git hooks that run the offline checks before each commit and push; see Testing |
@@ -230,7 +230,7 @@ Notes on the audit:
 python3 -m pip install -r requirements-dev.txt
 ruff check scripts tools tests
 python3 -m pytest tests/ -v
-python3 scripts/check_markdown.py *.md references/*.md references/writing-cases/*.md assets/*.md figures/*.md skills/*/*.md skills/*/*/*.md --strict
+python3 scripts/check_markdown.py *.md references/*.md references/writing-cases/*.md assets/*.md figures/*.md skills/*/*.md skills/*/*/*.md tests/writing-cases/*.md --strict
 ```
 
 To catch problems offline before they reach CI, enable the tracked hooks once per checkout:

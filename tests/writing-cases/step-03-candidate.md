@@ -1,6 +1,6 @@
 # Step 3 candidate review — interpreting an inconclusive difference
 
-**Decision on 14 December 2026.** Accept for drafting in Step 4. The [library](../../WRITING_CASES_PLAN.md#step-1-decision-map) still contains nine cases. This record verifies one comparison and defines the writing decision it could teach.
+**Decision on 14 December 2026.** Accept for drafting in Step 4. The [library](plan.md#step-1-decision-map) still contains nine cases. This record verifies one comparison and defines the writing decision it could teach.
 
 **Reader's question.** The combined method scored slightly higher. How much better or worse could it plausibly be, and can we call the two methods equivalent?
 
