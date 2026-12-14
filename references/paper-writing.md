@@ -16,7 +16,7 @@
 
 ## 1. Establish the writing contract
 
-Inspect the manuscript, proposal, experiment plan, code, result artifacts, claim ledger, and decisions before drafting. Determine whether the task is outlining, drafting, revising, shortening, formatting, or preparing a submission package.
+For a self-contained edit, follow the [passage instructions](../SKILL.md#edit-a-passage-from-supplied-evidence) and stop there. For broader work, determine the deliverable first. Inspect the affected manuscript sections and trace relevant claims to their sources, results and decisions. Reuse verified context until a dependency changes.
 
 Record:
 
@@ -62,23 +62,7 @@ If the draft reads like an inventory, try two openings from the same evidence. O
 
 Cover the method name and headline score. Can a reader explain why the proposed idea could work and what observation could weaken that explanation? If the evidence supports only a pattern, make the pattern the finding. A credible mechanism can remain an open question.
 
-### Choose a writing case when needed
-
-Skip cases for routine edits or when the argument already works. If a writing decision remains unclear, pick the row that describes what the reader cannot yet understand. Choose by the job of this passage. For example, a caption showing an ablation needs a visible contrast, while the method section may need the reason for the same design choice. Open one matching file, then return to the draft. Consult another only for a distinct unresolved question or a requested comparison. If nothing fits, work directly from the manuscript.
-
-| Reader's difficulty | Worked example |
-|---|---|
-| What problem motivates the next design step? | [Motivate a design choice](writing-cases/design-choice.md) |
-| Why does one observed behavior follow another? | [Follow a changing situation](writing-cases/behavior-sequence.md) |
-| Which experiment separates two explanations? | [Make a control informative](writing-cases/rival-explanations.md) |
-| How do we know what users wanted? | [Separate logs from intent](writing-cases/user-intent.md) |
-| Which visible changes should an ablation caption or figure discussion point out? | [Locate a diagnostic detail](writing-cases/visual-detail.md) |
-| Could the data source explain the score? | [Reconsider a pooled result](writing-cases/data-source.md) |
-| What makes this input hard to label? | [Let the reader try](writing-cases/label-decision.md) |
-| Why do two measures of quality disagree? | [Separate perceptual judgments](writing-cases/quality-dimensions.md) |
-| Which result matters to this audience? | [Reframe a tradeoff](writing-cases/result-emphasis.md) |
-
-The drafts in these files are editorial illustrations. Source links are for optional verification. Borrow the reasoning, write fresh prose from the project's evidence and check that the revision resolves the reader's difficulty without strengthening the claim. Keep example facts, citations, and case labels out of the manuscript unless independently relevant and verified.
+For an unresolved writing decision or a requested example, use the [case selector](writing-cases/index.md). Skip it when the argument already works.
 
 ## 3. Calibrate the paper to the contribution
 
@@ -202,7 +186,7 @@ Do not hide unfavorable conditions in an appendix merely to simplify the main na
 
 ## 9. Check current venue requirements
 
-Retrieve requirements from current official venue, publisher, funder, or institutional sources. Record the URL, version or cycle, and access date.
+For venue adaptation or a compliance check, retrieve requirements from current official venue, publisher, funder, or institutional sources. Record the URL, version or cycle, and access date.
 
 Check, as applicable:
 
@@ -222,7 +206,7 @@ Load [paper-formatting.md](paper-formatting.md) to verify the compiled manuscrip
 
 ## 10. Revise and audit the manuscript
 
-Revise in passes:
+For a complete manuscript audit, run the following passes. For a partial revision, check the affected claims and their dependencies. Reserve a submission verdict for the complete audit.
 
 1. Audit the research question, contribution, and claim hierarchy.
 2. Audit every claim against evidence and truth state.

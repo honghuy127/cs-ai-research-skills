@@ -15,7 +15,7 @@
 
 ## 1. Establish the revision contract
 
-Use this playbook when a drafted manuscript must become easier to read, especially for non-native readers, more argumentative in register, better explained, or internally consistent. It complements [paper-writing.md](paper-writing.md), which governs what may be claimed and how venue-grade prose reads, and [paper-formatting.md](paper-formatting.md), which governs the rendered layout. Load both during a revision.
+Use this playbook for a manuscript-wide revision. For a self-contained edit, use the [passage instructions](../SKILL.md#edit-a-passage-from-supplied-evidence). Reuse the applicable [writing guidance](paper-writing.md) already in context. Consult [paper formatting](paper-formatting.md) when the work affects layout or requires a rendered check.
 
 Record before editing:
 
@@ -54,7 +54,7 @@ Record the measurements. Re-run them after each pass and report before-and-after
 
 Recover the central question and the smallest set of findings the evidence supports, including any consequential null or inconclusive result. Use the opening and comparison checks in [paper-writing.md](paper-writing.md#find-the-question-that-organizes-the-paper). In working notes, summarize what each paragraph lets the reader understand or ask next. Keep essential setup, assumptions, examples, and counterevidence in the main text. Merge repetition, restore missing reasoning, and relocate supporting detail only when the argument still works without it.
 
-If a paragraph still reads like a list and the next inference is unclear, use the [optional writing cases](paper-writing.md#choose-a-writing-case-when-needed) for that specific difficulty. Keep the original if the rewrite adds drama without explaining a decision.
+If a paragraph still reads like a list and the next inference is unclear, use the [optional writing cases](writing-cases/index.md) for that specific difficulty. Keep the original if the rewrite adds drama without explaining a decision.
 
 Keep a relocation ledger with one row per number, caveat, pointer, or table that leaves the main text. Record where it now lives. Move numbers verbatim; do not round them on the way out. Before finishing, confirm that every scope limit and every caveat that changes interpretation still appears in the main text.
 
@@ -160,11 +160,10 @@ The appendix keeps its technical voice but must stay navigable, and it usually h
 
 ## 9. Verify every pass
 
-After each pass, not only at the end:
+After each manuscript pass:
 
-- Build under the recorded command. Render the pages and inspect them, per [paper-formatting.md](paper-formatting.md).
-- Confirm where the main text ends and where page-exempt statements begin.
-- Run the project's style, reference-integrity, number-consistency, and compile-log checks.
+- For changes to typeset files or page limits, build under the recorded command, check the compile log, render and inspect the pages per [paper-formatting.md](paper-formatting.md). Confirm where the main text ends and where page-exempt statements begin.
+- Run the project's style, reference-integrity and number-consistency checks.
 - Confirm that the relocation ledger is complete and that no claim has become stronger than its evidence.
 - Run the writing gate, and the formatting gate for layout changes, from [quality-gates.md](quality-gates.md).
 
