@@ -120,6 +120,8 @@ This creates the shared `.agents/skills/` link plus the Claude-compatible `.clau
 | [OpenCode](https://opencode.ai/docs/skills) | `~/.agents/skills/conduct-cs-ai-research` (shared) | `.agents/skills/conduct-cs-ai-research` (shared) | Ask for the skill by name or select it from the available skills |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/conduct-cs-ai-research` | `.claude/skills/conduct-cs-ai-research` | Invoke `/conduct-cs-ai-research` or let Claude match the description |
 
+Codex CLI 0.176.0 and later lists skills to the model by name and location only. Mention `$conduct-cs-ai-research` for a task the name does not describe, such as a rebuttal or a figure. To show descriptions again, set `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml`.
+
 With `--agents opencode` alone, the installer uses OpenCode's native locations instead of the shared path: `~/.config/opencode/skills/conduct-cs-ai-research` (user scope) or `.opencode/skills/conduct-cs-ai-research` (project scope).
 
 To install only one host, replace `--agents all` with `--agents codex`, `--agents opencode`, or `--agents claude`.

@@ -20,7 +20,7 @@
 
 ## 1. Reconstruct the analysis contract
 
-Read the frozen experiment plan, `experimental-design.md`, and `cs-ai-evaluation.md` when applicable. Do not begin with whichever statistical test is familiar.
+Start from the frozen experiment plan. Use `experimental-design.md` when the design itself is in doubt, and `cs-ai-evaluation.md` for model judges, contamination or repeated generations. Do not begin with whichever statistical test is familiar.
 
 For each primary result, recover:
 

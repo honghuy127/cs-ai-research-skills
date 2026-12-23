@@ -33,9 +33,9 @@ Use the workflow below for new claims, new analysis or validation, source checks
 
 Inspect relevant artifacts, decisions and existing state. Establish the deliverable, audience, role, authority and constraints. Ask only about material gaps. Label assumptions.
 
-Use the named [mode](references/operating-modes.md) or infer it and state it once. When the user directs each step (`human-led`), flag adverse or conditional verdicts, follow their decision within safeguards and record any waiver. When entrusted with a phase (`agent-led`), stop on failure or blockage to fix, narrow or escalate. Record the mode, changes and overrides in existing dossiers.
+Use the named [mode](references/operating-modes.md) or infer it and state it once. When the user directs each step (`human-led`), flag adverse or conditional verdicts, follow their decision within safeguards and record any waiver. When entrusted with a phase (`agent-led`), stop the work that depends on a failed or blocked gate to fix, narrow or escalate it, and finish the rest. Record the mode, changes and overrides in existing dossiers.
 
-Read the [research contract](references/research-contract-and-state.md) before creating, evaluating or changing claims, evidence, gates or state and when resuming. Select the primary contribution and methodology before applying a rubric. Create project-local `.research/` only when useful and authorized, never for one-off read-only reviews. Pure format checks may go directly to their guide.
+Read the [research contract](references/research-contract-and-state.md) before recording claims, evidence, gates or state, and when resuming. If the supplied evidence already answers the question, or shows it cannot be answered, say so without opening more guides. Select the primary contribution and methodology before applying a rubric. Create project-local `.research/` only when useful and authorized, never for one-off read-only reviews. Pure format checks may go directly to their guide.
 
 ### Select by deliverable
 

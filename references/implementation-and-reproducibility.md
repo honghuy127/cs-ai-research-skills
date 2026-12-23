@@ -18,7 +18,7 @@
 
 ## 1. Define the reproducibility target
 
-Read `research-contract-and-state.md` and the frozen design before implementing. State what another person must be able to verify and under which conditions.
+Work from the frozen design. Use `research-contract-and-state.md` when the project keeps a dossier or needs one. State what another person must be able to verify and under which conditions.
 
 Define project terms explicitly because venues use “repeat,” “reproduce,” and “replicate” differently. Distinguish at least:
 
@@ -73,7 +73,7 @@ Record enough environment detail to explain behavior and recreate a compatible s
 - Container image digest, environment lock, or package lock when used.
 - Environment variables that affect computation, excluding secret values.
 - Locale, timezone, thread counts, deterministic flags, and precision modes when material.
-- Hosted API endpoint, model version, region, tier, and access date when the service is part of the method.
+- Hosted API endpoint, model version, reasoning effort, region, tier, and access date when the service is part of the method.
 
 Prefer a lock or immutable image digest over a loose list of minimum versions. Keep a human-readable environment specification alongside the machine-readable one.
 
