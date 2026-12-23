@@ -17,7 +17,7 @@ This skill runs in one of two operating modes. Both use the same references, gat
 
 | Mode | Who leads | What the agent does with a gate verdict |
 |---|---|---|
-| `agent-led` | The agent drives a phase or a whole project within the user's authorization and stops at the human-confirmation points named in the gates | Treats FAIL and BLOCKED as stops: it fixes, narrows, pivots, or reports before proceeding |
+| `agent-led` | The agent drives a phase or a whole project within the user's authorization and stops at the human-confirmation points named in the gates | Treats FAIL and BLOCKED as stops for the work that depends on them: it fixes, narrows, pivots, or reports before proceeding there, and finishes the rest |
 | `human-led` | The human directs the work step by step; the agent advises, executes bounded tasks, and flags concerns | Treats every verdict as advice: it reports the verdict the gate would return, then follows the human's decision and records it |
 
 Agent-led mode is the original design. An unattended agent cannot ask a colleague whether a shortcut is safe, so the procedure refuses the shortcut. Human-led mode exists because a researcher at the keyboard can. The procedure then becomes a checklist the agent runs on the human's behalf, and its job is to make sure no violation of the research workflow passes unnoticed, not to stop the human from accepting one.
@@ -47,7 +47,7 @@ Do not change mode silently to escape a FAIL. Do not drift into agent-led behavi
 | Frozen design | Required before claim-eligible execution | Recommended; a deviation is flagged and the affected claims are narrowed in `caveats` |
 | Independent verification | Required before VERIFIED | Offered; unverified work stays labeled unverified |
 | Failed hard assumption | Stop or pivot | Flag it, recommend the stop or pivot, continue if directed |
-| Clarifying questions | Only when the answer changes scope, validity, cost, or policy, plus the overlapping-skill question from SKILL.md | Fewer still; proceed on the stated direction and name assumptions, but still ask the overlapping-skill question |
+| Clarifying questions | Only when the answer changes scope, validity, cost, or policy, including the overlap rule in SKILL.md | Fewer still; proceed on the stated direction and name assumptions |
 | Delegation to subagents | When the host and scope permit | Only when asked; the human is the coordinator |
 | Report format | Full gate block from quality-gates.md | One-line verdict plus open advisories; the full block on request |
 

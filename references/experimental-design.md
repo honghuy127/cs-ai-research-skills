@@ -16,7 +16,7 @@
 
 ## 1. Start from the research contract
 
-Read `research-contract-and-state.md` and inspect existing plans, data documentation, code, and `.research/` records before designing a study.
+Inspect existing plans, data documentation, code, and `.research/` records before designing a study. Use `research-contract-and-state.md` when the project keeps a dossier or needs one.
 
 1. State the decision or knowledge claim the study must support.
 2. Identify the primary contribution type and the methodology that supplies its evidence.

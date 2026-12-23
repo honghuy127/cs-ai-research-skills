@@ -18,7 +18,7 @@
 
 ## 1. Define the evaluation claim
 
-Read `experimental-design.md` first. Use this file for learned models, foundation models, API models, generative systems, retrieval-augmented systems, agents, automated judges, AI-assisted human workflows, and AI benchmarks.
+Use this file for learned models, foundation models, API models, generative systems, retrieval-augmented systems, agents, automated judges, AI-assisted human workflows, and AI benchmarks. Use `experimental-design.md` when the study still needs hypotheses, baselines, splits or a sample size.
 
 Start with the intended use of the result, not with an available leaderboard:
 
@@ -55,11 +55,11 @@ Record every field that can materially change behavior:
 | Component | Record |
 |---|---|
 | Model | Developer or provider, exact name, version or checkpoint, weights digest when available, parameterization, quantization, adapters, tokenizer, and context limit |
-| Access | Local or hosted access, endpoint and API version, region, access tier, evaluation dates and times, and provider-side features |
+| Access | Local or hosted access, endpoint and API version, region, access tier, evaluation dates and times, provider-side features, and the model that answered each call when it can differ from the one requested |
 | Input construction | System, developer, user, few-shot, and tool prompts; templates; message ordering; truncation and packing rules |
-| Generation | Temperature, top-p/top-k, maximum output, stop rules, penalties, number of samples, logit constraints, and seed support |
+| Generation | Reasoning effort or thinking setting, or the default that applied when none was set; temperature, top-p/top-k and seed where supported; maximum output, stop rules, penalties, number of samples, and logit constraints |
 | Retrieval | Corpus version, index and embedding model, chunking, filters, top-k, reranker, update date, and access permissions |
-| Agent scaffold | Planner, memory, reflection, retry, voting, routing, tool-selection, and termination logic |
+| Agent scaffold | Planner, memory, context compaction, subagents, reflection, retry, voting, routing, tool-selection, and termination logic |
 | Tools and environment | Tool versions, schemas, permissions, network access, filesystem state, simulator or browser version, and initial state |
 | Safety and policy | Moderation layer, refusal or content policy, guardrails, and any disabled or altered controls |
 | Resources | Hardware, parallelism, latency budget, token or action budget, monetary cost, and rate limits |
@@ -174,7 +174,7 @@ Do not treat multiple completions of one item as additional independent benchmar
 
 Treat the judge as a measurement instrument, not as ground truth.
 
-1. Record the exact judge model, version, access date, prompt, rubric, examples, decoding, order, and parsing.
+1. Record the exact judge model, version, access date, prompt, rubric, examples, reasoning effort, decoding, order, and parsing.
 2. Validate the judge on a blinded human-rated sample that covers relevant score ranges and failure types.
 3. Test position, length, style, self-family, reference-answer, and refusal biases when they could affect the conclusion.
 4. Randomize or counterbalance candidate order and report ties, abstentions, invalid judgments, and disagreement.
@@ -222,7 +222,7 @@ Do not claim that contamination is absent when training data or service internal
 Select sensitivity tests from plausible threats to the claim:
 
 - Prompt wording, formatting, demonstrations, ordering, and context truncation.
-- Decoding, attempt count, stopping, retry, voting, and budget.
+- Reasoning effort, decoding, attempt count, stopping, retry, voting, and budget.
 - Retrieval corpus, chunking, top-k, reranking, and unavailable documents.
 - Tool availability, latency, errors, permissions, and scaffold choices.
 - Environment version, task order, time, region, and service drift.

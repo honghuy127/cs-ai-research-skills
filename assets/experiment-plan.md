@@ -58,7 +58,7 @@ One row per central claim.
 
 ## Execution and reproducibility
 
-- Hardware, software, model, API, and package versions:
+- Hardware, software, model, API, and package versions, and reasoning effort when it applies:
 - Configuration and randomization:
 - Estimated per-run and total compute / cost / time:
 - Raw-output and failed-run retention:

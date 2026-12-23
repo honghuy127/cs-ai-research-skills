@@ -120,7 +120,7 @@ Give each agent the minimum complete context:
 
 State whether work is advisory, read-only, implementation, execution, analysis, or writing. Name any action that requires human confirmation.
 
-List under required references the skills the user chose for any overlapping task. A delegated agent uses only those skills; when it meets an overlap the packet does not settle, it returns the question to the coordinator as a blocker instead of choosing or asking the user directly.
+List under required references the skills to use for any overlapping task. A delegated agent uses only those skills. When it meets an overlap that neither the packet nor the overlap rule in SKILL.md settles, it returns the question to the coordinator instead of asking the user directly, and finishes the work that does not depend on the answer.
 
 Do not include the expected conclusion in an independent verification packet. Provide the research question, raw artifact, method, and evaluation contract needed to assess it.
 
